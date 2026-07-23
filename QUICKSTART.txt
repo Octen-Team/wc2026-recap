@@ -1,0 +1,22 @@
+WC2026 Recap — Quick Start
+==========================
+
+1. Unzip and install:
+     unzip wc2026-recap-v1.0.zip && cd wc2026-recap
+     pip install -r requirements.txt
+
+2. Set API keys:
+     export OCTEN_API_KEY=...        # https://octen.ai
+     export OPENROUTER_API_KEY=...   # https://openrouter.ai
+
+3. Generate (~30 min, ~$8-10):
+     python -m wcrecap.cli all
+
+Outputs:
+     out/recap_text.html   text-search-only edition (the control)
+     out/recap_full.html   full-stack edition (single file, share as-is)
+
+No keys yet? Verify your setup first:
+     python -m wcrecap.cli all --dry-run
+
+More details: README.md

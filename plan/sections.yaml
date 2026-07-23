@@ -1,0 +1,124 @@
+# WC2026 回顾 —— 编辑骨架与 fan-out 查询计划
+# search_queries: 喂给 octen search（broad fan-out，不做 triage，全文 extract 后直接进 K3 1M 上下文）
+# image_queries:  喂给 octen /image-search topic=general（K3 视觉审图后选用）
+# spine_check:    该 section 中必须与赛程脊柱(spine)对账的事实类型
+
+meta:
+  title: "2026 美加墨世界杯全回顾"
+  tournament: "2026 FIFA World Cup (Canada/Mexico/United States)"
+  final_date: "2026-07-19"
+  token_budget_total: 700000        # 喂给 K3 的原文总预算
+  per_section_extract_cap: 12       # 每个 section 最多全文抓取的页面数
+
+sections:
+  - id: hero
+    title: "西班牙登顶：欧洲球队的北美首冠"
+    search_queries:
+      - "2026 World Cup final Spain Argentina report"
+      - "Spain world champions 2026 reaction analysis"
+      - "西班牙 2026世界杯 夺冠 决赛 复盘"
+    image_queries:
+      - "Spain lifting World Cup trophy 2026 MetLife"
+    spine_check: [final_score, venue, date]
+
+  - id: groups
+    title: "小组赛巡礼（A–L 十二组）"
+    per_group_template:
+      search: "2026 World Cup Group {G} results highlights"
+      image: "2026 World Cup group stage {G} key moment"
+    extra_queries:
+      - "2026 World Cup group stage biggest surprises"
+      - "2026世界杯 小组赛 冷门 出线形势"
+    spine_check: [group_standings, scores]
+
+  - id: underdogs
+    title: "黑马与眼泪"
+    # 佛得角单独成节（见 cape_verde），本节聚焦其余黑马与遗憾
+    search_queries:
+      - "Curacao smallest nation World Cup 2026 run"
+      - "Uzbekistan World Cup debut 2026"
+      - "Italy miss World Cup 2026 Bosnia playoff"
+      - "2026 World Cup biggest upsets knockout"
+    image_queries:
+      - "Curacao fans World Cup 2026 celebration"
+    spine_check: [scores]
+
+  - id: cape_verde
+    title: "佛得角童话：54 万人的世界杯"
+    # 固定演示点：中文源对"佛得角 vs 乌拉圭"比分记载互相矛盾（0-0 vs 2-2），
+    # 由 spine 裁决并要求 K3 在脚注标注错误来源 —— 现场展示事实对账能力。
+    search_queries:
+      - "Cape Verde World Cup 2026 group stage three draws Spain Uruguay"
+      - "Cape Verde Vozinha goalkeeper saves Spain 0-0"
+      - "Argentina Cape Verde 3-2 extra time round of 32"
+      - "Cape Verde World Cup records smallest nation advance"
+      - "佛得角 2026世界杯 三连平 出线 纪录"
+      - "佛得角 阿根廷 加时 淘汰赛"
+    image_queries:
+      - "Cape Verde players celebrate World Cup 2026 qualification knockout"
+      - "Vozinha Cape Verde goalkeeper save World Cup"
+    narrative_hooks:
+      - "逼平的西班牙最终夺冠、险胜他们的阿根廷打进决赛 —— 童话的成色由冠军亚军背书"
+      - "三分制以来首支仅积3分即以小组第二直接出线的球队，至少刷新7项纪录"
+      - "40岁门将沃齐尼亚：27射0进的西班牙之夜"
+    spine_check: [group_standings, scores, conflict_adjudication]
+
+  - id: r32_r16
+    title: "淘汰赛上半程：首次出现的 32 强轮"
+    search_queries:
+      - "2026 World Cup round of 32 best matches analysis"
+      - "2026 World Cup round of 16 results highlights"
+      - "2026世界杯 32强 16强 淘汰赛 高光"
+    image_queries:
+      - "2026 World Cup round of 16 dramatic goal celebration"
+    spine_check: [bracket, scores]
+
+  - id: qf_sf
+    title: "八强与半决赛"
+    search_queries:
+      - "2026 World Cup quarter finals report"
+      - "2026 World Cup semi finals Spain Argentina England France"
+      - "2026世界杯 半决赛 复盘"
+    image_queries:
+      - "2026 World Cup semi final decisive moment"
+    spine_check: [bracket, scores]
+
+  - id: third_place
+    title: "季军战狂欢：英格兰 6–4 法国"
+    search_queries:
+      - "England France 6-4 third place 2026 World Cup Saka hat-trick"
+      - "Mbappe brace third place match 2026"
+    image_queries:
+      - "Saka hat trick England France 2026"
+    spine_check: [scores, scorers]
+
+  - id: final
+    title: "决赛复盘：1–0 背后的战术与反常数据"
+    search_queries:
+      - "2026 World Cup final tactical analysis Spain Argentina"
+      - "Emiliano Martinez 11 saves World Cup final record"
+      - "Argentina zero shots World Cup final statistic"
+      - "2026世界杯决赛 战术 数据 复盘"
+    image_queries:
+      - "Emiliano Martinez save World Cup final 2026"
+    spine_check: [final_score, scorers, stats]
+
+  - id: records
+    title: "纪录与奖项"
+    search_queries:
+      - "Mbappe all time World Cup top scorer 22 goals"
+      - "2026 World Cup Golden Ball Golden Boot winners"
+      - "2026 World Cup records broken list"
+    image_queries:
+      - "World Cup 2026 award ceremony Golden Ball"
+    spine_check: [awards, scorers]
+
+  - id: hosts
+    title: "东道主故事：美加墨的四十天"
+    search_queries:
+      - "USA Mexico Canada national team World Cup 2026 run review"
+      - "2026 World Cup host cities stadiums atmosphere"
+      - "2026世界杯 东道主 美国 墨西哥 加拿大 表现"
+    image_queries:
+      - "World Cup 2026 stadium crowd atmosphere Azteca"
+    spine_check: [scores]

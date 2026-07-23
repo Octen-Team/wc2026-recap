@@ -1,0 +1,40 @@
+# --- Secrets (never commit) ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+
+# --- Local agent / tool config ---
+.claude/
+
+# --- Generated pipeline outputs & build caches (regenerate with `python -m wcrecap.cli all`) ---
+out/
+out-bk/
+*/assets/
+
+# --- Design-reference caches (third-party UI screenshots; regenerable) ---
+.ui-refs-*/
+
+# --- Marketing / social assets (not part of the framework) ---
+shots_linkedin/
+
+# --- Local screenshot tooling (kept out of the core repo) ---
+capture_shots.mjs
+composite.mjs
+slides.mjs
+pdf.mjs
+tools/
+
+# --- Build artifacts ---
+*.zip

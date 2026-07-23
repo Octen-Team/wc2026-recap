@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 FIFA World Cup — The Complete Recap · Kimi K3 × Octen</title>
+<meta name="description" content="A million-token deep-search demo: a full magazine recap of the 2026 FIFA World Cup. Retrieval by Octen, intelligence by Kimi K3.">
+<style>
+  :root{--red:#e8354e;--ink:#f4f3ef;--mut:#8b8b93;--line:#26262d;--panel:#0e0e12}
+  *{margin:0;box-sizing:border-box}
+  body{background:radial-gradient(120% 80% at 78% -10%,#18181d 0%,#0b0b0e 48%,#08080a 100%);
+    color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+  .wrap{max-width:760px;width:100%}
+  .kicker{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--red);margin-bottom:22px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,64px);line-height:1.04;
+    letter-spacing:-.01em;color:#fff}
+  .sub{color:var(--mut);font-size:19px;line-height:1.5;margin-top:22px;max-width:620px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);
+    border-radius:16px;padding:26px 28px;background:var(--panel);transition:border-color .15s,transform .15s}
+  a.card:hover{border-color:var(--red);transform:translateY(-2px)}
+  .card .h{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.13em;
+    text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .card.full .h{color:#fff}.card.ctrl .h{color:var(--mut)}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .card.full .dot{background:var(--red);box-shadow:0 0 14px var(--red)}
+  .card.ctrl .dot{background:#55555c}
+  .card p{color:var(--mut);font-size:15px;line-height:1.4;margin-top:12px}
+  .card .go{color:var(--red);font-weight:700;font-size:16px;margin-top:16px;display:inline-block}
+  .foot{margin-top:34px;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#5f5f67;
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot a:hover{border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Kimi K3 · 1M context &nbsp;×&nbsp; Octen · multimodal search</div>
+  <h1>2026 FIFA World Cup<br>— The Complete Recap</h1>
+  <p class="sub">A million-token deep-search demo. Octen retrieves the whole story — text, images,
+    video and real design references — and Kimi K3 reads it all in one 1M-token pass, then writes
+    and self-corrects the page. All 104 matches, in a single self-contained HTML that opens offline.</p>
+
+  <div class="cards">
+    <a class="card full" href="examples/recap_full.html">
+      <div class="h"><span class="dot"></span>Full edition</div>
+      <p>Text + multimodal + design. Photos, highlight clips and a real layout, with a "making of" timeline. ~9&nbsp;MB, opens offline.</p>
+      <span class="go">Open the recap →</span>
+    </a>
+    <a class="card ctrl" href="examples/recap_text.html">
+      <div class="h"><span class="dot"></span>Text-only control</div>
+      <p>Same Kimi K3, same facts — search + extract only, no media, no design. The comparison is the argument.</p>
+      <span class="go">Open the control →</span>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>Source &amp; how it works:</span>
+    <a href="https://github.com/Octen-Team/wc2026-recap">github.com/Octen-Team/wc2026-recap</a>
+  </div>
+</div>
+</body>
+</html>
